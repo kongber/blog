@@ -20,6 +20,13 @@ if [ "$branch" != "main" ]; then
   exit 1
 fi
 
+tracked_private="$(git ls-files -- 'content/writing/private' | grep -v '^content/writing/private/_index.md$' || true)"
+if [ -n "$tracked_private" ]; then
+  echo "发现已跟踪的私有文件，已停止部署："
+  echo "$tracked_private"
+  exit 1
+fi
+
 echo "检查并构建站点..."
 zola check
 zola build
@@ -27,6 +34,13 @@ touch public/.nojekyll
 
 if [ -n "$(git status --porcelain)" ]; then
   git add -A
+  staged_private="$(git diff --cached --name-only -- 'content/writing/private' | grep -v '^content/writing/private/_index.md$' || true)"
+  if [ -n "$staged_private" ]; then
+    echo "发现私有文件被加入提交，已停止部署："
+    echo "$staged_private"
+    git reset >/dev/null
+    exit 1
+  fi
   message="${1:-Deploy blog $(date '+%Y-%m-%d %H:%M:%S')}"
   git commit -m "$message"
 else

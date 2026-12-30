@@ -2,3 +2,7 @@ public
 .DS_Store
 *.log
 node_modules
+
+# 仅本地可见的私有文章，不会提交或部署
+content/writing/private/**
+!content/writing/private/_index.md

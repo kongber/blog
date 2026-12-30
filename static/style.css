@@ -245,9 +245,23 @@ main { min-height: 60vh; margin-top: 1.5rem; }
   font-variant-numeric: tabular-nums;
 }
 
+.year-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
 .year a {
   color: inherit;
   overflow-wrap: anywhere;
+}
+
+.private-mark {
+  color: var(--nav);
+  font-family: "JetBrains Mono", "LXGW WenKai", "PingFang SC", monospace;
+  font-size: 0.75rem;
+  white-space: nowrap;
 }
 
 .year a:hover {

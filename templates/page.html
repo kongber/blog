@@ -19,6 +19,9 @@
         {%- endfor -%}
       </span>
     {% endif %}
+    {% if page.relative_path is starting_with(pat="writing/private/") %}
+      <span class="private-mark">私有</span>
+    {% endif %}
   </div>
   <div class="content">{{ page.content | safe }}</div>
 </article>
