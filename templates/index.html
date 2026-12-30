@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block path %}{% include "path.html" %}{% endblock %}
+
+{% block content %}
+{% set writing = get_section(path="writing/_index.md") %}
+{% set pages = writing.pages %}
+<div class="filters" role="group" aria-label="分类" hidden>
+  <button type="button" data-filter="all" aria-pressed="true">全部</button>
+  <button type="button" data-filter="dev" aria-pressed="false">开发</button>
+  <button type="button" data-filter="sys" aria-pressed="false">系统</button>
+  <button type="button" data-filter="security" aria-pressed="false">安全</button>
+  <button type="button" data-filter="life" aria-pressed="false">生活</button>
+</div>
+{% include "post-list.html" %}
+{% endblock %}

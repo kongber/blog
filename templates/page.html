@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock %}
+{% block path %}{% include "path.html" %}{% endblock %}
+
+{% block content %}
+<article>
+  <h1 class="article-title">{{ page.title }}</h1>
+  <div class="post-meta">
+    {% if page.date %}
+      <time datetime="{{ page.date }}">{{ page.date }}</time>
+    {% endif %}
+    {% if page.extra.kinds %}
+      <span class="post-kinds">
+        {%- for kind in page.extra.kinds -%}
+          {%- set crumb = get_section(path=kind ~ "/_index.md") -%}
+          {{ crumb.title }}{% if not loop.last %} {% endif %}
+        {%- endfor -%}
+      </span>
+    {% endif %}
+  </div>
+  <div class="content">{{ page.content | safe }}</div>
+</article>
+{% endblock %}
+
+{% block scripts %}
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+{% endblock %}

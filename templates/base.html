@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@200..800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-bold.css">
+  <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml') }}">
+  <script>
+    (function () {
+      var stored = localStorage.getItem("theme");
+      var dark = stored ? stored === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <a href="{{ get_url(path='/') }}" class="site-title">Kongber<span class="terminal-cursor">█</span></a>
+        <span class="current-path">{% block path %}{% include "path.html" %}{% endblock %}</span>
+      </div>
+      <nav>
+        <a href="{{ get_url(path='dev/') }}">开发</a>
+        <a href="{{ get_url(path='sys/') }}">系统</a>
+        <a href="{{ get_url(path='security/') }}">安全</a>
+        <a href="{{ get_url(path='life/') }}">生活</a>
+        <a href="{{ get_url(path='search/') }}">搜索</a>
+        <a href="{{ config.extra.github }}">github</a>
+        <a href="{{ get_url(path='atom.xml') }}">rss</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换深色模式">深色</button>
+      </nav>
+    </header>
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-links">
+          <a href="{{ get_url(path='dev/') }}">开发</a>
+          <a href="{{ get_url(path='sys/') }}">系统</a>
+          <a href="{{ get_url(path='security/') }}">安全</a>
+          <a href="{{ get_url(path='life/') }}">生活</a>
+          <a href="{{ config.extra.github }}">github</a>
+          <a href="{{ get_url(path='atom.xml') }}">rss</a>
+          <a href="{{ get_url(path='fonts/OFL.txt') }}">字体协议</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="{{ get_url(path='site.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock %}
+{% block path %}{% include "path.html" %}{% endblock %}
+
+{% block content %}
+{% set writing = get_section(path="writing/_index.md") %}
+{% set pages = writing.pages %}
+<div class="section-page" data-default-filter="{{ section.extra.kind }}">
+  <div class="section-header">
+    <h1># {{ section.title }}</h1>
+    <span class="section-path">~{{ section.path }}</span>
+  </div>
+  {% include "post-list.html" %}
+</div>
+{% endblock %}

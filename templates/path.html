@@ -1,0 +1,16 @@
+<a href="{{ get_url(path='/') }}">~</a>{%- if page -%}
+  {%- if page.extra.kinds -%}
+    {%- set kind = page.extra.kinds | first -%}
+    {%- set crumb = get_section(path=kind ~ "/_index.md") -%}
+    /<a href="{{ crumb.permalink }}">{{ crumb.title }}</a>/{{ page.slug }}
+  {%- else -%}
+    {%- for part in page.components -%}
+      {%- if loop.last -%}
+        /{{ part | replace(from=".md", to="") }}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- elif section and section.components -%}
+  {%- set last = section.components | last -%}
+  {%- if last %}/{{ last }}{% endif -%}
+{%- endif -%}

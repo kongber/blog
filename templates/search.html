@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}搜索 · {{ config.title }}{% endblock %}
+{% block path %}<a href="{{ get_url(path='/') }}">~</a>/search{% endblock %}
+
+{% block content %}
+<div class="section-page">
+  <div class="section-header">
+    <h1># 搜索</h1>
+    <span class="section-path">~/search</span>
+  </div>
+  <form class="search-form" role="search">
+    <input id="search-input" type="search" placeholder="搜索文章标题或正文" autocomplete="off">
+  </form>
+  <ul id="search-results" class="wiki-list search-results"></ul>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ get_url(path='search_index.en.js') }}"></script>
+  <script src="{{ get_url(path='search.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% for page in pages %}
+  {% set year = page.date | date(format="%Y") %}
+  {% if loop.first %}
+    <section class="year">
+      <h2># {{ year }}</h2>
+      <ul>
+  {% else %}
+    {% set prev = pages[loop.index0 - 1] %}
+    {% set prev_year = prev.date | date(format="%Y") %}
+    {% if year != prev_year %}
+      </ul>
+    </section>
+    <section class="year">
+      <h2># {{ year }}</h2>
+      <ul>
+    {% endif %}
+  {% endif %}
+        <li{% if page.extra.kinds %} data-kind="{{ page.extra.kinds | join(sep=' ') }}"{% endif %}>
+          {% if page.date %}<time datetime="{{ page.date }}">{{ page.date | date(format="%b %d") }}</time>{% endif %}
+          <a href="{{ page.permalink }}">{{ page.title }}</a>
+        </li>
+  {% if loop.last %}
+      </ul>
+    </section>
+  {% endif %}
+{% endfor %}

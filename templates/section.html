@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock %}
+{% block path %}{% include "path.html" %}{% endblock %}
+
+{% block content %}
+<div class="section-page">
+  <div class="section-header">
+    <h1># {{ section.title }}</h1>
+    <span class="section-path">~{{ section.path }}</span>
+  </div>
+  {% if section.pages %}
+    {% set pages = section.pages %}
+    {% include "post-list.html" %}
+  {% endif %}
+  {% if section.subsections %}
+    <ul class="wiki-list">
+      {% for path in section.subsections %}
+        {% set child = get_section(path=path) %}
+        <li><a class="wiki-link" href="{{ child.permalink }}">{{ child.title }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {% if section.content %}
+    <article>
+      <div class="content">{{ section.content | safe }}</div>
+    </article>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+  {% if section.content %}
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  {% endif %}
+{% endblock %}

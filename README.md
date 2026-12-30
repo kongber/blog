@@ -1,42 +1,46 @@
 # blog
 
-The Site is generated using [vuepress](https://vuepress.vuejs.org/) and [vuepress-theme-plume](https://github.com/pengzhanbo/vuepress-theme-plume)
+Kongber 的个人博客，使用 [Zola](https://www.getzola.org/) 生成静态页面。
 
-## Install
-
-```sh
-pnpm i
-```
-
-## Usage
+## 安装
 
 ```sh
-# start dev server
-pnpm docs:dev
-# build for production
-pnpm docs:build
-# preview production build in local
-pnpm docs:preview
-# update vuepress and theme
-pnpm vp-update
+brew install zola
 ```
 
-## Deploy to GitHub Pages
+## 本地预览
 
-The plume theme has been created with GitHub Actions: `.github/workflows/docs-deploy.yml`. You also need to make the following settings in the GitHub repository:
+```sh
+zola serve
+```
 
-- [ ] `settings > Actions > General`, Scroll to the bottom of the page, under `Workflow permissions`, check `Read and write permissions`, and click the save button.
+默认地址是 http://127.0.0.1:1111 。
 
-- [ ] `settings > Pages`, In `Build and deployment`, select `Deploy from a branch` for `Source`, choose `gh-pages` for `Branch`, and click the save button.
-  (The `gh-pages` branch may not exist upon first creation. You can complete the above setup first, push the code to the main branch, wait for `github actions` to finish, and then proceed with the setup.)
+## 构建
 
-- [ ] Modify the `base` option in `docs/.vuepress/config.ts`:
-  - If you are planning to deploy to `https://<USERNAME>.github.io/`, you can skip this step as `base` defaults to `"/"`.
-  - If you are planning to deploy to `https://<USERNAME>.github.io/<REPO>/`, meaning your repository URL is `https://github.com/<USERNAME>/<REPO>`, set `base` to `"/<REPO>/"`.
+```sh
+zola build
+```
 
-To customize a domain name, please refer to [Github Pages](https://docs.github.com/zh/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages)
+生成结果在 `public/`。
 
-## Documents
+## 部署
 
-- [vuepress](https://vuepress.vuejs.org/)
-- [vuepress-theme-plume](https://theme-plume.vuejs.press/)
+```sh
+./deploy.sh
+```
+
+也可以传入提交说明：
+
+```sh
+./deploy.sh "更新首页"
+```
+
+脚本会先检查并构建站点，提交当前改动，再推送到 `main`。推送后 GitHub Actions 会构建站点并发布到 `gh-pages` 分支。
+
+仓库 Pages 设置保持：
+
+- Source: Deploy from a branch
+- Branch: `gh-pages`
+
+线上地址：https://kongber.github.io/blog/
