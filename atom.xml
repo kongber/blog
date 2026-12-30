@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>Kongber</title>
+    <subtitle>kongber&#39;s thoughts</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://kongber.github.io/blog/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://kongber.github.io/blog"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2026-12-20T00:00:00+00:00</updated>
+    <id>https://kongber.github.io/blog/atom.xml</id>
+    <entry xml:lang="en">
+        <title>用分类整理文章</title>
+        <published>2026-12-20T00:00:00+00:00</published>
+        <updated>2026-12-20T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://kongber.github.io/blog/dev/tag-notes/"/>
+        <id>https://kongber.github.io/blog/dev/tag-notes/</id>
+        
+        <content type="html" xml:base="https://kongber.github.io/blog/dev/tag-notes/">&lt;p&gt;这是一篇示例。首页上方可以按全部、开发、系统、安全、生活切换，下面仍按日期排列。&lt;/p&gt;
+&lt;p&gt;写新文章时，把文件放在 &lt;code&gt;content/writing/&lt;/code&gt;，并标上路径和类型：&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #EBDBB2; background-color: #32302F;&quot; &gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #CC241D;&quot;&gt;+++&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #83A598;&quot;&gt;title&lt;/span&gt;&lt;span style=&quot;color: #A89984;&quot;&gt; = &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #B8BB26;&quot;&gt;标题&lt;/span&gt;&lt;span style=&quot;color: #A89984;&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #83A598;&quot;&gt;date&lt;/span&gt;&lt;span style=&quot;color: #A89984;&quot;&gt; = &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #B8BB26;&quot;&gt;2026-12-20&lt;/span&gt;&lt;span style=&quot;color: #A89984;&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #83A598;&quot;&gt;path&lt;/span&gt;&lt;span style=&quot;color: #A89984;&quot;&gt; = &amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #B8BB26;&quot;&gt;dev/title&lt;/span&gt;&lt;span style=&quot;color: #A89984;&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #A89984;&quot;&gt;[&lt;/span&gt;&lt;span style=&quot;color: #FABD2F;&quot;&gt;extra&lt;/span&gt;&lt;span style=&quot;color: #A89984;&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #83A598;&quot;&gt;kinds&lt;/span&gt;&lt;span style=&quot;color: #A89984;&quot;&gt; = [&amp;quot;&lt;/span&gt;&lt;span style=&quot;color: #B8BB26;&quot;&gt;dev&lt;/span&gt;&lt;span style=&quot;color: #A89984;&quot;&gt;&amp;quot;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #CC241D;&quot;&gt;+++&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>终端里查端口占用</title>
+        <published>2026-11-03T00:00:00+00:00</published>
+        <updated>2026-11-03T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://kongber.github.io/blog/sys/find-port/"/>
+        <id>https://kongber.github.io/blog/sys/find-port/</id>
+        
+        <content type="html" xml:base="https://kongber.github.io/blog/sys/find-port/">&lt;p&gt;这是一篇示例短笔记。&lt;/p&gt;
+&lt;p&gt;可以用 lsof 查某个端口被谁占用：&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #EBDBB2; background-color: #32302F;&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #FABD2F;&quot;&gt;lsof&lt;/span&gt;&lt;span style=&quot;color: #D3869B;&quot;&gt; -i&lt;/span&gt;&lt;span style=&quot;color: #B8BB26;&quot;&gt; :1111&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;如果只想看监听中的进程，可以再加上过滤。&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>一次失败的证书排查</title>
+        <published>2026-08-14T00:00:00+00:00</published>
+        <updated>2026-08-14T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://kongber.github.io/blog/security/cert-debug/"/>
+        <id>https://kongber.github.io/blog/security/cert-debug/</id>
+        
+        <content type="html" xml:base="https://kongber.github.io/blog/security/cert-debug/">&lt;p&gt;这是一篇示例短笔记。证书报错时，先核对三件事：证书链是否完整、域名是否匹配、系统时间是否正确。&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #EBDBB2; background-color: #32302F;&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #FABD2F;&quot;&gt;openssl&lt;/span&gt;&lt;span style=&quot;color: #B8BB26;&quot;&gt; x509&lt;/span&gt;&lt;span style=&quot;color: #D3869B;&quot;&gt; -in&lt;/span&gt;&lt;span style=&quot;color: #B8BB26;&quot;&gt; cert.pem&lt;/span&gt;&lt;span style=&quot;color: #D3869B;&quot;&gt; -noout -text&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;把输出里的有效期和 SAN 对一遍，通常就能缩小范围。&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>把博客换成静态站点</title>
+        <published>2025-12-30T00:00:00+00:00</published>
+        <updated>2025-12-30T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://kongber.github.io/blog/dev/static-blog/"/>
+        <id>https://kongber.github.io/blog/dev/static-blog/</id>
+        
+        <content type="html" xml:base="https://kongber.github.io/blog/dev/static-blog/">&lt;p&gt;这是一篇示例。静态站点把 Markdown 编译成 HTML，部署简单，打开也快。&lt;/p&gt;
+&lt;p&gt;本地用 zola serve 预览：&lt;/p&gt;
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #EBDBB2; background-color: #32302F;&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #FABD2F;&quot;&gt;zola&lt;/span&gt;&lt;span style=&quot;color: #B8BB26;&quot;&gt; serve&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;改完内容后刷新浏览器就能看到结果。&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>读完一章操作系统</title>
+        <published>2025-06-02T00:00:00+00:00</published>
+        <updated>2025-06-02T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://kongber.github.io/blog/sys/os-chapter/"/>
+        <id>https://kongber.github.io/blog/sys/os-chapter/</id>
+        
+        <content type="html" xml:base="https://kongber.github.io/blog/sys/os-chapter/">&lt;p&gt;这是一篇示例短笔记。读完一章后，只记下三句话：这章解决什么问题、最容易混的概念、下次复习先看哪一节。&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>周末骑行记录</title>
+        <published>2024-10-01T00:00:00+00:00</published>
+        <updated>2024-10-01T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://kongber.github.io/blog/life/weekend-ride/"/>
+        <id>https://kongber.github.io/blog/life/weekend-ride/</id>
+        
+        <content type="html" xml:base="https://kongber.github.io/blog/life/weekend-ride/">&lt;p&gt;这是一篇示例。生活类记录也可以和文章一起按日期排下来。&lt;/p&gt;
+&lt;p&gt;路线不长，风有点大，回来后把路线和装备记在这里。&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>
